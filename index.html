@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Aadi 💙</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #001d3d, #000814);
+  color: white;
+  text-align: center;
+  
+}
+
+section { padding: 60px 20px; }
+
+h1, h2 {
+  text-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+p {
+  max-width: 600px;
+  margin: auto;
+  color: #dcdcdc;
+  line-height: 1.6;
+}
+
+.btn {
+  margin-top: 25px;
+  padding: 12px 25px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.btn:hover { background: #ffc0cb; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  transition: transform 0.4s;
+}
+
+.gallery img:hover { transform: scale(1.05); }
+
+.hidden { display: none; }
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+#lockScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #000814;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 10px;
+}
+
+.heart {
+  position: fixed;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  transform: rotate(45deg);
+}
+
+.heart::before, .heart::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  border-radius: 50%;
+}
+
+.heart::before { top: -7px; }
+.heart::after { left: -7px; }
+
+.typing {
+  border-right: 2px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 5s steps(40, end) forwards;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+.timer {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #90e0ef;
+}
+
+
+
+/* SUBTLE SPARKLE CURSOR */
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.8;
+  animation: sparkleFade 0.6s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" src="song.mp3" controls></audio>
+
+<!-- PASSWORD -->
+<div id="lockScreen">
+  <h2>Enter Password 💙</h2>
+  <input type="password" id="password" />
+  <button class="btn" onclick="checkPassword()">Open</button>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<div id="mainContent" class="hidden">
+
+<div id="lyrics" style="position:fixed; bottom:40px; width:100%; text-align:center; font-size:1.6rem; color:yellow; opacity:0; transition: opacity 0.8s ease-in-out; text-shadow:0 0 12px rgba(255,255,255,0.7);"></div>
+
+<section>
+  <h1>Happy Birthday, Aadi 💙</h1>
+  <p class="typing">To my dearest Akshat, you are my everything my Cutie...</p>
+  <div class="timer" id="timer"></div>
+  <button class="btn" onclick="startConfetti()">Celebrate 🎉</button>
+</section>
+
+<section>
+  <h2>Our Memories 📸</h2>
+  <div class="gallery">
+    <img src="photo1.jpg" />
+    <img src="photo2.jpg" />
+    <img src="photo3.jpg" />
+    <img src="photo4.jpg" />
+    <img src="photo5.jpg" />
+    <img src="photo6.jpg" />
+  </div>
+</section>
+
+<section>
+  <h2>My Love Note 💌</h2>
+  <p>
+    Since 2019, you’ve been my home, my happiness, my peace.
+    Loving you has been the most beautiful journey of my life.
+    from the man I loved to the man you will become I'll love you.
+    being loved by you is the best happiness I could ever have aadi.
+    As I always say you are my most precious person with a precious
+    smile and I hope it comes from me always.
+    so thankyou for being YOU.
+  </p>
+</section>
+
+<section>
+  <button class="btn" onclick="revealSurprise()">Click for a Surprise 🎁</button>
+  <div id="surprise" class="hidden">
+    <h1>You're still MINE ENTIRELY, GET THAT 💙</h1>
+    <p>You are my forever ❤️</p>
+  </div>
+</section>
+
+<!-- HIDDEN MISS ME MESSAGE -->
+<section>
+  <button class="btn" onclick="openMissMe()">Open when you miss me 💌</button>
+  <div id="missMe" class="hidden">
+    <h2>Hey my love… 💙</h2>
+    <p>
+      Cutiee....🦁 you should not miss me. 💞
+
+      I'm always with you🫂. I'll never leave you to give you a chance to miss me✨.
+        
+    </p>
+  </div>
+</section>
+
+
+
+<!-- FINAL STARRY MESSAGE -->
+<section>
+  <button class="btn" onclick="showStars()">One Last Thing ✨</button>
+  <canvas id="starsCanvas" class="hidden"></canvas>
+  <div id="finalMessage" class="hidden">
+    <h1 style="margin-top:20px;">HAPPY 25TH BIRTHDAY LOVE 💙</h1>
+  </div>
+</section>
+
+</div>
+
+<script>
+function checkPassword() {
+  if (document.getElementById('password').value === '230309') {
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('mainContent').classList.remove('hidden');
+    document.getElementById('music').play();
+    startLyrics();
+    startTimer();
+  } else alert('Wrong password 😢');
+}
+
+// LYRICS SYNC
+function startLyrics(){
+  const lyrics = [
+  {time: 1, text: "I don't wanna look at anything else now that I saw you"},
+    {time: 7, text: "I can never look away"},
+    {time: 9, text: "I don't wanna think of anything else now that I thought of you"},
+    {time: 12, text: "Things will never be the same"},
+    {time: 14, text: "I've been sleepin' so long in a twenty-year dark night"},
+    {time: 18, text: "Now I'm wide awake"},
+    {time: 19, text: "And now I see daylight"},
+    {time: 22, text: "I only see daylight"},
+    {time: 25, text: "I only see daylight, daylight, daylight"},
+    {time: 38, text: "And I can still see it all,in my mind"},
+    {time: 42, text: "All of you, all of me intertwined"},
+    {time: 44, text: "I once believed love would be black and white"},
+    {time: 47, text: "But it's golden, GOLDEN"},
+    {time: 49, text: "And I can still see it all, in my head"},
+    {time: 52, text: "Back and forth from New York, sneaking in your bed"},
+    {time: 55, text: "I once believed love would be burning red"},
+    {time: 59, text: "But it's GOLDEN"},
+    {time: 61, text: "Like daylight... with you 💙"}
+  ];
+
+  const music = document.getElementById('music');
+  const box = document.getElementById('lyrics');
+
+  let index = 0;
+
+  function showNextLyric(){
+    if(index >= lyrics.length) return;
+
+    const delay = (lyrics[index].time - (lyrics[index-1]?.time || 0)) * 1000;
+
+    setTimeout(() => {
+      // fade out
+      box.style.opacity = 0;
+
+      setTimeout(() => {
+        box.innerText = lyrics[index].text;
+        box.style.opacity = 1;
+        index++;
+        showNextLyric(); // next line
+      }, 400);
+
+    }, delay);
+  }
+
+  showNextLyric();
+}
+
+// TIMER SINCE 2019
+function startTimer() {
+  const start = new Date('2019-01-01');
+  setInterval(() => {
+    const now = new Date();
+    const diff = now - start;
+    const days = Math.floor(diff / (1000*60*60*24));
+    document.getElementById('timer').innerText = `Together for ${days} days 💞`;
+  }, 1000);
+}
+
+// CONFETTI
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let pieces = [];
+const colors = ['#ffffff','#00b4d8','#90e0ef','#ffc0cb'];
+
+function createConfetti(){
+ for(let i=0;i<150;i++){
+  pieces.push({x:Math.random()*canvas.width,y:Math.random()*-canvas.height,size:Math.random()*6+2,speed:Math.random()*3+2,color:colors[Math.floor(Math.random()*colors.length)]});
+ }
+}
+
+function drawConfetti(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ pieces.forEach(p=>{ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.size,p.size);p.y+=p.speed;});
+ requestAnimationFrame(drawConfetti);
+}
+
+function startConfetti(){ pieces=[]; createConfetti(); drawConfetti(); }
+
+function openMissMe(){
+  document.getElementById('missMe').classList.remove('hidden');
+  startConfetti();
+}
+
+function revealSurprise(){
+ document.getElementById('surprise').classList.remove('hidden');
+ startConfetti();
+}
+
+// STARRY EFFECT
+function showStars(){
+  const canvas = document.getElementById('starsCanvas');
+  canvas.classList.remove('hidden');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let stars = [];
+  for(let i=0;i<200;i++){
+    stars.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      size: Math.random()*2
+    });
+  }
+
+  function drawStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='white';
+    stars.forEach(s=>{
+      ctx.fillRect(s.x,s.y,s.size,s.size);
+    });
+    requestAnimationFrame(drawStars);
+  }
+
+  drawStars();
+
+  setTimeout(()=>{
+    document.getElementById('finalMessage').classList.remove('hidden');
+  },2000);
+}
+
+
+
+
+
+// SPARKLE CURSOR
+addEventListener('mousemove', e => {
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.left = e.pageX + 'px';
+  s.style.top = e.pageY + 'px';
+  document.body.appendChild(s);
+
+  setTimeout(() => s.remove(), 600);
+});
+
+</script>
+
+</body>
+</html>
